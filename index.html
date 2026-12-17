@@ -36,10 +36,10 @@ const starter=[
 {id:'t7',name:'خداديات ديكورية قماش',category:'خداديات وأغطية',price:350,oldPrice:0,tag:'لمسة دافئة',desc:'أغطية وسائد بأقمشة وملمس يضيف دفئاً للكنبة.',image:'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1000&q=85'},
 {id:'t8',name:'مفرش طاولة مطبخ',category:'مفروشات مطبخ',price:280,oldPrice:0,tag:'سهل التنسيق',desc:'مفرش عملي لطاولة المطبخ بتصميم بسيط.',image:'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=85'}
 ];
-let products=JSON.parse(localStorage.getItem('mf_products')||'null')||starter;
-let cart=JSON.parse(localStorage.getItem('mf_cart')||'[]'),activeCat='الكل',isAdmin=false;
+let products=JSON.parse(localStorage.getItem('mf_textile_products')||'null')||starter;
+let cart=JSON.parse(localStorage.getItem('mf_textile_cart')||'[]'),activeCat='الكل',isAdmin=false;
 const money=n=>Number(n||0).toLocaleString('ar-EG');
-function persist(){localStorage.setItem('mf_products',JSON.stringify(products));localStorage.setItem('mf_cart',JSON.stringify(cart))}
+function persist(){localStorage.setItem('mf_textile_products',JSON.stringify(products));localStorage.setItem('mf_textile_cart',JSON.stringify(cart))}
 function toast(s){let t=document.getElementById('toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2400)}
 function renderCats(){document.getElementById('categoryList').innerHTML=CATS.map(([n,e])=>'<button class="cat '+(activeCat===n?'active':'')+'" onclick="chooseCat('+JSON.stringify(n)+')"><span class="emoji">'+e+'</span>'+n+'</button>').join('');document.getElementById('pCategory').innerHTML=CATS.slice(1).map(([n])=>'<option>'+n+'</option>').join('')}
 function chooseCat(c){activeCat=c;renderCats();renderProducts()}
