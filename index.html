@@ -105,6 +105,19 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
+/* Compact header access buttons */
+.actions .installBtn{min-height:34px;padding:6px 9px;font-size:11px;border-radius:10px}
+.actions .iconbtn{min-height:34px;padding:6px 9px;font-size:11px;border-radius:10px}
+.actions .btn{min-height:34px;padding:6px 10px;font-size:11px;border-radius:10px;box-shadow:none}
+.actions .btn svg{width:14px;height:14px;vertical-align:middle}
+@media(max-width:600px){
+ .nav{gap:7px}
+ .actions{gap:5px}
+ .actions .installBtn,.actions .iconbtn,.actions .btn{min-height:31px;padding:5px 7px;font-size:10px;border-radius:9px}
+ .actions .installBtn svg{width:13px;height:13px}
+ .actions .btn svg{width:13px;height:13px}
+ .actions .adminLabel{font-size:10px}
+}
 </style>
 </head>
 <body>
